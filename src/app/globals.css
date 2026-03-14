@@ -1,0 +1,116 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f8fafc;
+  --foreground: #0f172a;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(circle at top left, rgba(251, 207, 232, 0.35), transparent 24%),
+    radial-gradient(circle at top right, rgba(191, 219, 254, 0.35), transparent 26%),
+    linear-gradient(180deg, #fffafc 0%, #f7f8ff 52%, #f7fbf2 100%);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.field {
+  width: 100%;
+  border-radius: 1rem;
+  border: 1px solid #e7e5e4;
+  background: rgba(255, 255, 255, 0.95);
+  padding: 0.8rem 1rem;
+  outline: none;
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
+}
+
+.field:focus {
+  border-color: #818cf8;
+  box-shadow: 0 0 0 4px rgba(129, 140, 248, 0.12);
+}
+
+.tableField {
+  width: 100%;
+  border-radius: 0.8rem;
+  border: 1px solid #e4e4e7;
+  background: #fff;
+  padding: 0.55rem 0.7rem;
+  outline: none;
+}
+
+.tableField:focus {
+  border-color: #818cf8;
+  box-shadow: 0 0 0 3px rgba(129, 140, 248, 0.12);
+}
+
+.tagSky {
+  border-radius: 9999px;
+  background: #e0f2fe;
+  padding: 0.2rem 0.55rem;
+  font-size: 10px;
+  font-weight: 700;
+  color: #0369a1;
+}
+
+.tagPink {
+  border-radius: 9999px;
+  background: #fce7f3;
+  padding: 0.2rem 0.55rem;
+  font-size: 10px;
+  font-weight: 700;
+  color: #be185d;
+}
+
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 2.2s linear infinite;
+}
+
+@media print {
+  .print\:hidden {
+    display: none !important;
+  }
+
+  body {
+    background: white;
+  }
+}
